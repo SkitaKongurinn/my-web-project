@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Заказ - DonutWorld</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f9f9f9;
+        }
+
+        .navbar {
+            background: #ff6b6b;
+            padding: 1rem 0;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 2rem;
+        }
+
+        .logo {
+            color: white;
+            font-size: 1.8rem;
+            font-weight: bold;
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-link {
+            color: white;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .nav-link:hover {
+            color: #ffe66d;
+        }
+
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+        }
+
+        .bar {
+            width: 25px;
+            height: 3px;
+            background: white;
+            margin: 3px 0;
+            transition: 0.3s;
+        }
+
+        .order-section {
+            max-width: 600px;
+            margin: 2rem auto;
+            padding: 0 2rem;
+        }
+
+        .order-section h2 {
+            text-align: center;
+            margin-bottom: 2rem;
+            color: #ff6b6b;
+            font-size: 2.5rem;
+            animation: fadeIn 1s ease-in;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .calculator-form {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            animation: slideUp 0.8s ease-out;
+        }
+
+        @keyframes slideUp {
+            from { 
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to { 
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .calculator-form h3 {
+            margin-bottom: 1.5rem;
+            color: #333;
+            text-align: center;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: bold;
+            color: #555;
+        }
+
+        .quantity-input, .delivery-select {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .quantity-input:focus, .delivery-select:focus {
+            outline: none;
+            border-color: #ff6b6b;
+            box-shadow: 0 0 0 3px rgba(255, 107, 107, 0.1);
+        }
+
+        .calculate-button {
+            width: 100%;
+            background: #ff6b6b;
+            color: white;
+            border: none;
+            padding: 15px;
+            font-size: 1.1rem;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 1rem;
+        }
+
+        .calculate-button:hover {
+            background: #ff5252;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(255, 107, 107, 0.3);
+        }
+
+        .calculate-button:active {
+            transform: translateY(0);
+        }
+
+        .result-container {
+            margin-top: 2rem;
+            padding: 1.5rem;
+            background: #f8f9fa;
+            border-radius: 5px;
+            text-align: center;
+            border-left: 4px solid #ff6b6b;
+            animation: pulse 0.5s ease;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.02); }
+            100% { transform: scale(1); }
+        }
+
+        .result-container h4 {
+            color: #333;
+            margin-bottom: 0.5rem;
+        }
+
+        #total-amount {
+            color: #ff6b6b;
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+
+        footer {
+            background: #333;
+            color: white;
+            text-align: center;
+            padding: 2rem;
+            margin-top: 3rem;
+        }
+
+        @media (max-width: 768px) {
+            .hamburger {
+                display: flex;
+            }
+
+            .nav-menu {
+                position: fixed;
+                left: -100%;
+                top: 70px;
+                flex-direction: column;
+                background: #ff6b6b;
+                width: 100%;
+                text-align: center;
+                transition: 0.3s;
+                box-shadow: 0 10px 27px rgba(0,0,0,0.05);
+                padding: 2rem 0;
+            }
+
+            .nav-menu.active {
+                left: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <div class="nav-container">
+                <h1 class="logo">DonutWorld</h1>
+                <ul class="nav-menu">
+                    <li><a href="index.html" class="nav-link">Главная</a></li>
+                    <li><a href="menu.html" class="nav-link">Меню</a></li>
+                    <li><a href="order.html" class="nav-link">Заказ</a></li>
+                </ul>
+                <div class="hamburger">
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <section class="order-section">
+            <h2>Оформление заказа</h2>
+            
+            <div class="calculator-form">
+                <h3>Калькулятор заказа</h3>
+                
+                <div class="form-group">
+                    <label>Классический пончик (89 ₽)</label>
+                    <input type="number" id="classic" min="0" value="0" class="quantity-input">
+                </div>
+                
+                <div class="form-group">
+                    <label>Шоколадный пончик (99 ₽)</label>
+                    <input type="number" id="chocolate" min="0" value="0" class="quantity-input">
+                </div>
+                
+                <div class="form-group">
+                    <label>Клубничный пончик (109 ₽)</label>
+                    <input type="number" id="strawberry" min="0" value="0" class="quantity-input">
+                </div>
+                
+                <div class="form-group">
+                    <label>Карамельный пончик (119 ₽)</label>
+                    <input type="number" id="caramel" min="0" value="0" class="quantity-input">
+                </div>
+
+                <div class="form-group">
+                    <label>Доставка</label>
+                    <select id="delivery" class="delivery-select">
+                        <option value="0">Самовывоз (бесплатно)</option>
+                        <option value="150">Доставка (+150 ₽)</option>
+                    </select>
+                </div>
+
+                <button id="calculate-btn" class="calculate-button">Рассчитать стоимость</button>
+                
+                <div id="result" class="result-container" style="display: none;">
+                    <h4>Итого: <span id="total-amount">0 ₽</span></h4>
+                </div>
+            </div>
+        </section>
+    </main>
+
+
+    <script>
+
+        const hamburger = document.querySelector('.hamburger');
+        const navMenu = document.querySelector('.nav-menu');
+
+        hamburger.addEventListener('click', () => {
+            hamburger.classList.toggle('active');
+            navMenu.classList.toggle('active');
+        });
+
+        document.querySelectorAll('.nav-link').forEach(n => n.addEventListener('click', () => {
+            hamburger.classList.remove('active');
+            navMenu.classList.remove('active');
+        }));
+
+        document.getElementById('calculate-btn').addEventListener('click', function() {
+
+            this.style.transform = 'scale(0.95)';
+            setTimeout(() => {
+                this.style.transform = 'scale(1)';
+            }, 150);
+
+            const prices = {
+                classic: 89,
+                chocolate: 99,
+                strawberry: 109,
+                caramel: 119
+            };
+
+            let total = 0;
+
+            for (const type in prices) {
+                const quantity = parseInt(document.getElementById(type).value) || 0;
+                total += quantity * prices[type];
+            }
+
+            const deliveryCost = parseInt(document.getElementById('delivery').value);
+            total += deliveryCost;
+
+            const resultElement = document.getElementById('result');
+            const totalAmountElement = document.getElementById('total-amount');
+            
+            totalAmountElement.textContent = total + ' ₽';
+            resultElement.style.display = 'block';
+
+            resultElement.style.animation = 'none';
+            setTimeout(() => {
+                resultElement.style.animation = 'pulse 0.5s ease';
+            }, 10);
+        });
+
+        document.querySelectorAll('.quantity-input, .delivery-select').forEach(input => {
+            input.addEventListener('focus', function() {
+                this.style.transform = 'scale(1.02)';
+            });
+            
+            input.addEventListener('blur', function() {
+                this.style.transform = 'scale(1)';
+            });
+        });
+    </script>
+</body>
+</html>
